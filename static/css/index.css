@@ -104,3 +104,30 @@ pre{font-size:13px}
   .controls{gap:6px}
   #passes button{width:32px;height:32px}
 }
+
+/* Paper overview and experiment figures */
+.overview{max-width:940px;margin:auto}
+.overview img{height:auto}
+.contents{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;padding:24px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.section>p,.section>h2,.section>small,.section>h3,.section>table,.notes,.sequences{max-width:790px;margin-inline:auto}
+.section .caption{color:var(--gray);text-align:center;font-size:15px}
+.sequences{margin-top:24px;padding:25px;background:var(--wash);border-radius:15px;font-size:15px;text-align:center}
+.sequences,.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.blocks{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:12px}
+.blocks b{background:#d9eaff;color:#154992;border:1px solid #9cc6f7;aspect-ratio:1;display:grid;place-items:center;border-radius:5px}
+.sequences>div+div b:nth-child(3n+2){color:#07645b;background:#c9f0ed;border-color:#92d7d1}
+.sequences>div+div b:nth-child(3n){color:#5a3896;background:#eadffb;border-color:#c6b2eb}
+.plots{margin:30px auto 0;max-width:800px}
+.plots img{width:100%;display:block}
+#dino figure{max-width:670px;margin-inline:auto}
+.section table tr>:last-child{background:none;color:inherit;font-weight:inherit}
+.section table tbody tr:last-child>*{color:var(--blue);font-weight:600;background:var(--wash)}
+.section table tr>:nth-child(2){text-align:right}
+@media(max-width:760px){
+  header nav a[href="#analysis"]{display:none}
+  .sequences,.plots{grid-template-columns:1fr;max-width:410px}
+  .sequences{padding:15px;gap:16px}
+  .contents{gap:8px 18px}
+  .section table th{overflow-wrap:anywhere}
+  .section table td{white-space:nowrap}
+}
