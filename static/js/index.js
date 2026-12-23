@@ -62,3 +62,50 @@ copy.onclick = async () => {
   }
   setTimeout(() => copy.textContent = 'Copy citation', 2200);
 };
+
+// Keep controls below the predictions so they never cover the second row.
+for (const figure of document.querySelectorAll('.animation')) {
+  const video = figure.querySelector('video');
+  const controls = figure.querySelector('.playback');
+  const toggle = controls.querySelector('.toggle');
+  const slider = controls.querySelector('input');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let pausedByUser = false;
+  const play = () => video.play().catch(() => {
+    if (video.error) video.controls = true;
+  });
+  video.onplay = () => toggle.textContent = 'Pause';
+  video.onpause = () => toggle.textContent = 'Play';
+  video.ontimeupdate = () => {
+    if (video.duration) slider.value = video.currentTime / video.duration * slider.max;
+  };
+  toggle.onclick = () => {
+    pausedByUser = !video.paused;
+    if (pausedByUser) video.pause();
+    else play();
+  };
+  controls.querySelector('.restart').onclick = () => {
+    pausedByUser = false;
+    video.currentTime = 0;
+    play();
+  };
+  slider.oninput = () => {
+    pausedByUser = true;
+    video.pause();
+    video.currentTime = video.duration * slider.value / slider.max;
+  };
+  video.onloadedmetadata = () => {
+    video.controls = false;
+    controls.hidden = false;
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause();
+        return;
+      }
+      video.preload = 'auto';
+      if (!pausedByUser && !reduced.matches) play();
+    }, {threshold: 0.25}).observe(video);
+  }
+}

@@ -131,3 +131,9 @@ pre{font-size:13px}
   .section table th{overflow-wrap:anywhere}
   .section table td{white-space:nowrap}
 }
+
+.animation{margin-inline:auto}
+.animation video{display:block;width:100%;height:auto}
+.playback:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:12px}
+.playback input{flex:1;min-width:0;accent-color:var(--blue);cursor:pointer}
+.playback button{min-width:70px;padding:7px 12px;font-size:14px}

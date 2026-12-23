@@ -84,7 +84,18 @@
 <section id="generation" class="section wrap">
 <small>Experiments · ImageNet 256 × 256</small>
 <h2>Image generation from the same noise</h2>
-<p>Give both denoisers the same class and the same initial noise. Look at the butterflies in the seventh pair. Even the tilt of the wings agrees. Zoom in to compare the antennae and the black markings along the lower wing.</p>
+<p>Give both denoisers the same class and the same initial noise. Watch the broad patches of color turn into recognizable shapes. When can you first tell the butterfly from the hummingbird?</p>
+<figure class="animation" style="max-width:724px">
+<video width="724" height="178" muted playsinline loop controls preload="none" src="static/images/denoise_x0_sit_vs_conv.mp4" aria-label="Clean-image estimates from Looped SiT and Looped ConvNeXt across eight examples"></video>
+<div class="playback" hidden>
+<button type="button" class="toggle">Play</button>
+<input type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button type="button" class="restart">Replay</button>
+</div>
+<figcaption>Each frame shows an estimate of the clean image as sampling proceeds from noise (t = 1) to the final image (t = 0). Guidance scale 3.0. <a href="static/images/denoise_x0_sit_vs_conv.gif">Open original GIF &#8599;</a></figcaption>
+</figure>
+<h3>Compare the final samples</h3>
+<p>Look at the butterflies in the seventh pair. Even the tilt of the wings agrees. Zoom in to compare the antennae and the black markings along the lower wing.</p>
 <figure>
 <div id="pairs"><a href="static/images/samples.png"><img src="static/images/samples.png" alt="Eight generated pairs. Looped SiT above and Looped ConvNeXt below."></a></div>
 <figcaption><strong>Selected samples at guidance 3.0.</strong> Each column compares Looped SiT (top) with Looped ConvNeXt (bottom). <span id="hint"></span></figcaption>
@@ -126,6 +137,17 @@
 <figure><a href="static/images/matches.png"><img src="static/images/matches.png" loading="lazy" alt="Matched patches in hummingbird and T-shirt photographs at one, three, six and eight passes"></a>
 <figcaption>Lines connect corresponding patches in two photographs. Both DINO models trained with six passes. <a href="static/images/matches.png">View full size ↗</a></figcaption></figure>
 
+<h3>What happens inside the loop?</h3>
+<p>Follow a single golden retriever through sampling. Pause near t = 0.6 and read each row from left to right. The dog's outline is already visible after the first pass. Watch how its face and legs change as the same blocks run again.</p>
+<figure class="animation" style="max-width:588px">
+<video width="588" height="276" muted playsinline loop controls preload="none" src="static/images/paired_passes_207_20.mp4" aria-label="Golden retriever predictions after each of four passes in Looped SiT and Looped ConvNeXt"></video>
+<div class="playback" hidden>
+<button type="button" class="toggle">Play</button>
+<input type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<button type="button" class="restart">Replay</button>
+</div>
+<figcaption>Time advances as the animation plays. Within each frame, the four columns show predictions at the same noise level. Only the fourth prediction drives the next sampling step. <a href="static/images/paired_passes_207_20.gif">Open original GIF &#8599;</a></figcaption>
+</figure>
 <h3>Can we stop a pass early?</h3>
 <p>In our Looped ConvNeXt Atto (LC-A) classifier, running stage three five times instead of six saves 10.7% of inference FLOPs for a loss of just 0.04 points. Generation is more sensitive. The third pass can give the fourth everything it needs while still producing a poor prediction on its own.</p>
 <p>We ask the denoiser to predict the velocity at an earlier pass during training. At 450K iterations, stopping after three passes raises guided FID-10K from 6.97 to 49.68 with standard training. With this extra loss, it moves from <strong>6.98 to just 7.22</strong>.</p>
