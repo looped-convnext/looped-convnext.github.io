@@ -1,0 +1,53 @@
+{
+  "method": "Deterministic native SVG text replacement; no generative image editing; no scientific data reconstruction.",
+  "source_export_command": "pdftocairo -svg SOURCE.pdf tools/plot_sources/NAME.svg",
+  "assets": [
+    {
+      "file": "static/images/research/classification-passes-readable.svg",
+      "source_svg": "tools/plot_sources/allocation_a.svg",
+      "source_sha256": "882875da04f5e8b7162af1b75a1cf8acfe49230c240099914798d2ccd570e8ca",
+      "preserved_geometry_sha256": "2e13966ebac81b0164c1204208ab238d565cf88e45b478a42d16b92afd73971c",
+      "preserved_path_count": 61,
+      "preservation_check": "Source and output d, transform, stroke and fill attributes are identical, in order.",
+      "width": "308",
+      "height": "308",
+      "notes": [
+        "308 by 308 display canvas matches the existing square image.",
+        "Original plot rectangle and all curves/markers are unchanged apart from uniform scale.",
+        "Tick labels 11.5 px, legend labels 12 px, axis labels 12.5 px at the desktop display size."
+      ]
+    },
+    {
+      "file": "static/images/research/classification-compute-readable.svg",
+      "source_svg": "tools/plot_sources/allocation_b.svg",
+      "source_sha256": "3c62865515dd1b9aaa58b6d077e291d7e6e51f339e15b6bab32f1cd3f0f9428b",
+      "preserved_geometry_sha256": "c65f7c1750219c463473d1a9ff38605cfd026e999320de62258cb0f7c7ce064f",
+      "preserved_path_count": 61,
+      "preservation_check": "Source and output d, transform, stroke and fill attributes are identical, in order.",
+      "width": "308",
+      "height": "308",
+      "notes": [
+        "308 by 308 display canvas matches the existing square image.",
+        "Original plot rectangle and every data curve/marker are uniformly scaled by the same factor as the source; curve area is unchanged.",
+        "Tick labels 11.5 px, legend labels 12 px, axis labels 12.5 px at the desktop display size.",
+        "Compute plot retains the requested four-pass ConvNeXt and six-pass middle-loop ViT callouts; other repeated pass annotations are omitted for readability."
+      ]
+    },
+    {
+      "file": "static/images/research/dino-readable.svg",
+      "source_svg": "tools/plot_sources/fig_dino.svg",
+      "source_sha256": "f5472ce778adacfb769e2340217e993e5fa6538f12e340433d3031534f730b3d",
+      "preserved_geometry_sha256": "3008dba98dcd618653f8ef469c26d75e3420e23fd2a8e0cb66735a326920df78",
+      "preserved_path_count": 145,
+      "preservation_check": "Source and output d, transform, stroke and fill attributes are identical, in order.",
+      "width": "560",
+      "height": "350.81290322580645",
+      "notes": [
+        "560 by 350.812903 display canvas exactly preserves the existing 1550:971 aspect ratio.",
+        "Both native source plot rectangles and every source path are retained without resampling or data reconstruction; the only transform is the original uniform display scale.",
+        "Tick labels 11.5 px; axis/model labels 12.5 px; endpoint labels 12 px.",
+        "A subpixel white bottom margin reconciles the PDF aspect ratio with the existing website image."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "assets": {
+    "pca-main.webp": {
+      "source": "figures/fig_similar_objects_main.png",
+      "width": 2800,
+      "height": 1739,
+      "bytes": 2458426,
+      "processing": "Proportional resize to maximum 2800px wide, lossless WebP. All rows and columns preserved."
+    },
+    "pca-passes.webp": {
+      "source": "figures/fig_similar_objects_passes.png",
+      "width": 2800,
+      "height": 2227,
+      "bytes": 2855884,
+      "processing": "Proportional resize to maximum 2800px wide, lossless WebP. All rows and columns preserved."
+    },
+    "pca-strategies.webp": {
+      "source": "figures/fig_similar_objects_strategies.png",
+      "width": 2800,
+      "height": 3202,
+      "bytes": 4898276,
+      "processing": "Proportional resize to maximum 2800px wide, lossless WebP. All rows and columns preserved."
+    },
+    "pca-more.webp": {
+      "source": "figures/fig_similar_objects_others.png",
+      "width": 2800,
+      "height": 2227,
+      "bytes": 3043340,
+      "processing": "Proportional resize to maximum 2800px wide, lossless WebP. All rows and columns preserved."
+    },
+    "pca-imagenet.webp": {
+      "source": "figures/fig_class_pca_final.png",
+      "width": 2800,
+      "height": 1648,
+      "bytes": 2498584,
+      "processing": "Proportional resize to maximum 2800px wide, lossless WebP. All rows and columns preserved."
+    },
+    "generation-more.webp": {
+      "source": "figures/fig_gen_qual_2.png",
+      "width": 2800,
+      "height": 1368,
+      "bytes": 4360764,
+      "processing": "Proportional resize to maximum 2800px wide, lossless WebP. All rows and columns preserved."
+    },
+    "correspondence.webp": {
+      "source": "figures/dino_foreground_matches.pdf",
+      "width": 2061,
+      "height": 545,
+      "bytes": 643332,
+      "processing": "Poppler render at 300 DPI, lossless WebP."
+    },
+    "generation-curves.webp": {
+      "source": "figures/fig_gen_main.pdf",
+      "width": 2030,
+      "height": 615,
+      "bytes": 62932,
+      "processing": "Poppler render at 300 DPI, lossless WebP."
+    },
+    "shape-texture.webp": {
+      "source": "figures/fig_cues_wide.pdf",
+      "width": 2030,
+      "height": 613,
+      "bytes": 36156,
+      "processing": "Poppler render at 300 DPI, lossless WebP."
+    },
+    "classifier-exit.webp": {
+      "source": "figures/allocation_c.pdf",
+      "width": 706,
+      "height": 739,
+      "bytes": 16992,
+      "processing": "Poppler render at 300 DPI; ring and callout identify the original five-pass point. The six-pass star and all measured data remain unchanged."
+    },
+    "generation-fields.webp": {
+      "source": "figures/fig_gen_field.pdf",
+      "width": 2030,
+      "height": 738,
+      "bytes": 55400,
+      "processing": "Poppler render at 300 DPI, lossless WebP."
+    },
+    "pca-birds-airplanes.webp": {
+      "source": "figures/fig_similar_objects_main.png",
+      "width": 2228,
+      "height": 1255,
+      "bytes": 746804,
+      "processing": {
+        "crop_xywh": [
+          0,
+          0,
+          2228,
+          1255
+        ],
+        "prepend_original_row_labels": false
+      }
+    },
+    "pca-elephants.webp": {
+      "source": "figures/fig_similar_objects_main.png",
+      "width": 2228,
+      "height": 1255,
+      "bytes": 901090,
+      "processing": {
+        "crop_xywh": [
+          2240,
+          0,
+          1818,
+          1255
+        ],
+        "prepend_original_row_labels": true
+      }
+    },
+    "pca-horses.webp": {
+      "source": "figures/fig_similar_objects_main.png",
+      "width": 2228,
+      "height": 1241,
+      "bytes": 772692,
+      "processing": {
+        "crop_xywh": [
+          0,
+          1280,
+          2228,
+          1241
+        ],
+        "prepend_original_row_labels": false
+      }
+    },
+    "pca-vehicles.webp": {
+      "source": "figures/fig_similar_objects_main.png",
+      "width": 2228,
+      "height": 1241,
+      "bytes": 740072,
+      "processing": {
+        "crop_xywh": [
+          2240,
+          1280,
+          1818,
+          1241
+        ],
+        "prepend_original_row_labels": true
+      }
+    },
+    "pca-strategies-input.webp": {
+      "source": "figures/fig_similar_objects_strategies.png",
+      "width": 2800,
+      "height": 731,
+      "bytes": 1444668,
+      "processing": {
+        "stack_original_input_rows": [
+          [
+            0,
+            0,
+            4058,
+            535
+          ],
+          [
+            0,
+            2350,
+            4058,
+            525
+          ]
+        ]
+      }
+    },
+    "fields-supervised.webp": {
+      "source": "figures/fig_fields.pdf",
+      "width": 869,
+      "height": 683,
+      "bytes": 257824,
+      "processing": {
+        "render_dpi": 300,
+        "crop_xywh": [
+          724,
+          0,
+          565,
+          683
+        ],
+        "original_row_labels_and_scale": true
+      }
+    },
+    "fields-dino.webp": {
+      "source": "figures/fig_fields.pdf",
+      "width": 868,
+      "height": 683,
+      "bytes": 228584,
+      "processing": {
+        "render_dpi": 300,
+        "crop_xywh": [
+          1314,
+          0,
+          564,
+          683
+        ],
+        "original_row_labels_and_scale": true
+      }
+    },
+    "generation-curves-fid.webp": {
+      "source": "figures/fig_gen_main.pdf",
+      "width": 1017,
+      "height": 571,
+      "bytes": 41266,
+      "processing": {
+        "render_dpi": 300,
+        "panel_crops_xywh": [
+          [
+            0,
+            88,
+            510,
+            527
+          ],
+          [
+            1018,
+            88,
+            507,
+            527
+          ]
+        ],
+        "shared_legend_repeated": true
+      }
+    },
+    "generation-curves-inception.webp": {
+      "source": "figures/fig_gen_main.pdf",
+      "width": 1013,
+      "height": 571,
+      "bytes": 36048,
+      "processing": {
+        "render_dpi": 300,
+        "panel_crops_xywh": [
+          [
+            510,
+            88,
+            508,
+            527
+          ],
+          [
+            1525,
+            88,
+            505,
+            527
+          ]
+        ],
+        "shared_legend_repeated": true
+      }
+    },
+    "teaser-architecture.webp": {
+      "source": "static/images/overview.png",
+      "width": 2160,
+      "height": 353,
+      "bytes": 32274,
+      "processing": {
+        "crop_xywh": [
+          0,
+          0,
+          2160,
+          353
+        ]
+      }
+    },
+    "teaser-classification.webp": {
+      "source": "static/images/overview.png",
+      "width": 657,
+      "height": 510,
+      "bytes": 13402,
+      "processing": {
+        "crop_xywh": [
+          0,
+          425,
+          657,
+          510
+        ]
+      }
+    },
+    "teaser-dino.webp": {
+      "source": "static/images/overview.png",
+      "width": 723,
+      "height": 510,
+      "bytes": 15588,
+      "processing": {
+        "crop_xywh": [
+          657,
+          425,
+          723,
+          510
+        ]
+      }
+    },
+    "teaser-generation.webp": {
+      "source": "static/images/overview.png",
+      "width": 780,
+      "height": 510,
+      "bytes": 18958,
+      "processing": {
+        "crop_xywh": [
+          1380,
+          425,
+          780,
+          510
+        ]
+      }
+    },
+    "early-exit-guided.webp": {
+      "source": "static/images/early-exit.png",
+      "width": 674,
+      "height": 852,
+      "bytes": 33424,
+      "processing": {
+        "crop_xywh": [
+          0,
+          150,
+          674,
+          777
+        ],
+        "shared_legend_repeated": true
+      }
+    },
+    "early-exit-unguided.webp": {
+      "source": "static/images/early-exit.png",
+      "width": 666,
+      "height": 852,
+      "bytes": 33610,
+      "processing": {
+        "crop_xywh": [
+          674,
+          150,
+          666,
+          777
+        ],
+        "shared_legend_repeated": true
+      }
+    },
+    "early-exit-samples.webp": {
+      "source": "static/images/early-exit.png",
+      "width": 820,
+      "height": 927,
+      "bytes": 729596,
+      "processing": {
+        "crop_xywh": [
+          1340,
+          0,
+          820,
+          927
+        ]
+      }
+    },
+    "passes-poster.webp": {
+      "source": "static/images/paired_passes_207_20.mp4",
+      "width": 588,
+      "height": 276,
+      "bytes": 134260,
+      "processing": {
+        "frame_time_seconds": 1.9
+      }
+    },
+    "compute-labeled.webp": {
+      "source": "static/images/compute.png",
+      "width": 960,
+      "height": 960,
+      "processing": "Original plot preserved; rings and callout labels identify ConvNeXt four-pass (81.53%, 9.75 GFLOPs) and ViT-5 middle six-pass (79.50%, 10.11 GFLOPs) points.",
+      "bytes": 44694
+    },
+    "generation-a-poster.webp": {
+      "source": "static/images/denoise_x0_sit_vs_conv_a.gif",
+      "width": 1232,
+      "height": 560,
+      "bytes": 281970,
+      "processing": {
+        "frame_index": 51,
+        "encoding": "Lossless WebP of the final composited RGB frame; no resize or crop."
+      }
+    },
+    "generation-b-poster.webp": {
+      "source": "static/images/denoise_x0_sit_vs_conv_b.gif",
+      "width": 1232,
+      "height": 560,
+      "bytes": 188610,
+      "processing": {
+        "frame_index": 51,
+        "encoding": "Lossless WebP of the final composited RGB frame; no resize or crop."
+      }
+    }
+  },
+  "notes": [
+    "Original measured data and labels retained. Crops and panel rearrangements are for responsive display only.",
+    "Blue denotes ConvNeXt; gray denotes ViT/SiT.",
+    "The retriever poster is a verified frame at 1.90s, visibly labeled t=0.61."
+  ]
+}

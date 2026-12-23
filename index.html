@@ -4,175 +4,709 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ConvNets Beat Transformers in Parameter-Matched Looped Vision Models</title>
-<meta name="description" content="Looped ConvNeXt reuses local filters to see more of an image. Explore paired generations, receptive fields and ImageNet results from Johns Hopkins University.">
+<meta name="description" content="Looped ConvNeXt reuses convolutional blocks to compete with looped Transformers in recognition, self-supervised learning and generation. Explore the experiments and interactive comparisons.">
+<meta property="og:title" content="ConvNets Beat Transformers in Parameter-Matched Looped Vision Models">
+<meta property="og:description" content="Shared weights, competitive vision models. Explore Looped ConvNeXt, the experiments and interactive comparisons.">
 <meta property="og:image" content="https://looped-convnext.github.io/static/images/overview.png">
+<meta property="og:url" content="https://looped-convnext.github.io/">
+<meta name="theme-color" content="#002d72">
 <link rel="icon" href="static/images/loop.svg">
 <link rel="stylesheet" href="static/css/index.css">
-<script defer src="static/js/index.js"></script>
+<link rel="stylesheet" href="static/css/butterfly-intuition.css?v=resolution-modes-2">
+<link rel="stylesheet" href="static/css/butterfly-interactive.css?v=resolution-modes-2">
+<link rel="stylesheet" href="static/css/personal-theme.css?v=generation-side-by-side-1">
+<script defer src="static/js/index.js?v=generation-ab-1">
+</script>
+<noscript>
+<style>[data-tabs] [role="tabpanel"][hidden]{display:block!important}[data-tabs] [role="tablist"]{display:none!important}</style>
+</noscript>
+<script defer src="static/js/butterfly-field-view.js?v=resolution-modes-2"></script>
+<script defer src="static/js/butterfly-relay-view.js?v=resolution-modes-2"></script>
+<script defer src="static/js/butterfly-interactive.js?v=resolution-modes-2"></script>
+<script defer src="static/js/butterfly-guided.js?v=resolution-modes-2"></script>
 </head>
 <body id="top">
-<header><nav class="wrap" aria-label="Main">
-<a class="brand" href="#top"><img src="static/images/loop.svg" alt="" width="34" height="34">Looped ConvNeXt</a>
-<a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#citation">Citation</a>
-</nav></header>
-<main>
-<section class="hero wrap">
-<h1>ConvNets Beat Transformers in<br> Parameter-Matched Looped Vision Models</h1>
-<div class="authors">
-  <a href="https://louiscroix.github.io/">Chaohao Yang<sup>*</sup></a>
-  <a href="https://www.jinhongmoon.com/">Jin Hong Moon</a>
-  <a href="https://anandbhattad.github.io/">Anand Bhattad<sup>*</sup></a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="#top">
+<img src="static/images/loop.svg" alt="" width="34" height="34">Looped ConvNeXt</a>
+<div class="nav-links">
+<a href="#intro">Overview</a>
+<a href="#results">Results</a>
+<a href="#analysis">Analysis</a>
+<a href="#resources">Resources</a>
 </div>
-<div class="affiliation">Johns Hopkins University <span>* Equal contribution</span></div>
-<div class="actions">
-<a class="primary" href="static/paper.pdf"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></svg>Paper</a>
-<a href="https://github.com/LouisCroix/looped-convnext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Code</a>
+</nav>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="page-title">
+<h1 id="page-title">ConvNets Beat Transformers in <span class="title-phrase">Parameter-Matched</span> Looped Vision Models</h1>
+<div class="authors">
+<a href="https://louiscroix.github.io/">Chaohao Yang<sup>*</sup>
+</a>
+<a href="https://jinhongmoon.com/">Jin Hong Moon</a>
+<a href="https://anandbhattad.github.io/">Anand Bhattad<sup>*</sup>
+</a>
+</div>
+<div class="affiliation">Johns Hopkins University <span>* Equal contribution</span>
+</div>
+<div class="actions" id="resources">
+<a class="primary" href="https://arxiv.org/abs/2612.37755">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/>
+</svg>Paper · arXiv</a>
+<a href="static/paper.pdf">PDF</a>
+<a href="https://github.com/LouisCroix/looped-convnext">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/>
+</svg>Code</a>
+<a href="#citation">BibTeX</a>
 </div>
 <figure class="overview">
-<a href="static/images/overview.png"><img src="static/images/overview.png" alt="Sharing blocks in stages three and four reduces parameters by 59% at fixed compute. Looped ConvNeXt leads on classification, DINO and generation." width="2160" height="990"></a>
-<figcaption>Dashed blocks reuse the weights of the blue blocks. The charts compare separately trained models for three ImageNet tasks. <a href="static/images/overview.png">View full size ↗</a></figcaption>
+<a class="desktop-only" data-enlarge href="static/images/overview.png" data-title="Shared blocks reduce the ConvNeXt model from 28.6M to 11.9M parameters at the same 4.46 GFLOPs; blue ConvNeXt results lead across three tasks.">
+<img src="static/images/overview.png" alt="Shared blocks reduce the ConvNeXt model from 28.6M to 11.9M parameters at the same 4.46 GFLOPs; blue ConvNeXt results lead across three tasks." fetchpriority="high" decoding="async" width="2160" height="990">
+</a>
+<div class="mobile-only teaser-stack">
+<p class="teaser-stat">
+<strong>28.6M to 11.9M parameters</strong>
+<br>59% fewer · 4.46 GFLOPs in both models</p>
+<a data-enlarge href="static/images/research/teaser-architecture.webp" data-title="ConvNeXt V2-Tiny and Looped ConvNeXt: stage-wise weight sharing, model sizes and FLOPs">
+<img src="static/images/research/teaser-architecture.webp" alt="ConvNeXt V2-Tiny and Looped ConvNeXt: stage-wise weight sharing, model sizes and FLOPs" loading="lazy" decoding="async" width="2160" height="353">
+</a>
+<a data-enlarge href="static/images/research/teaser-classification.webp" data-title="ImageNet classification: Looped ConvNeXt versus Looped ViT">
+<img src="static/images/research/teaser-classification.webp" alt="ImageNet classification: Looped ConvNeXt versus Looped ViT" loading="lazy" decoding="async" width="657" height="510">
+</a>
+<a data-enlarge href="static/images/research/teaser-dino.webp" data-title="DINO nearest-neighbor classification results">
+<img src="static/images/research/teaser-dino.webp" alt="DINO nearest-neighbor classification results" loading="lazy" decoding="async" width="723" height="510">
+</a>
+<a data-enlarge href="static/images/research/teaser-generation.webp" data-title="Guided and unguided ImageNet generation results">
+<img src="static/images/research/teaser-generation.webp" alt="Guided and unguided ImageNet generation results" loading="lazy" decoding="async" width="780" height="510">
+</a>
+</div>
 </figure>
 </section>
-
-<section class="abstract"><div class="reading">
-<h2>Do looped vision models need self-attention?</h2>
-<p>A 7 × 7 filter sees the same neighbors each time it runs. What changes is <strong>how much of the image each neighbor has seen</strong>. On the next pass, even a nearby cell carries information from farther away.</p>
-<p>We put this idea to the test by repeating blocks in ConvNeXt V2. At comparable parameter counts, Looped ConvNeXt outperforms the looped Transformers we evaluated on image classification, self-supervised learning and class-conditional generation.</p>
-</div></section>
-
-<div class="contents wrap"><a href="#method">Method</a><a href="#results">Classification</a><a href="#dino">DINO</a><a href="#generation">Generation</a><a href="#finetuning">Fine-tuning</a><a href="#analysis">Analysis</a></div>
-<section id="method" class="wrap section">
-<small>Method</small>
-<h2>Which blocks should we repeat?</h2>
-<p>In each stage we choose how many distinct blocks to learn and how many times to run them in sequence. Each pass takes the previous pass’s output as its input. Learning another block adds weights. Running a block again costs computation and reuses its weights.</p>
-<h3>Two ways to run nine blocks</h3>
-<p>Consider stage three. Each letter below represents a set of weights. Follow the letters from left to right to see which weights the model uses at each step.</p>
-<div class="sequences">
-<div><strong>One block, nine passes</strong><div class="blocks" aria-label="A repeated nine times"><b>A</b><b>A</b><b>A</b><b>A</b><b>A</b><b>A</b><b>A</b><b>A</b><b>A</b></div></div>
-<div><strong>Three blocks, three passes</strong><div class="blocks" aria-label="A, B, C repeated three times"><b>A</b><b>B</b><b>C</b><b>A</b><b>B</b><b>C</b><b>A</b><b>B</b><b>C</b></div></div>
-</div>
-<p>Why share weights late in the network? At ConvNeXt V2-Tiny widths, a stage-four block has nearly <strong>60 times as many parameters</strong> as a stage-one block. They cost about the same to run because the later block operates on a much smaller grid.</p>
-<p>In the opening figure, we leave stages one and two unchanged. We repeat three blocks in stage three and one in stage four, each for three passes. The model shrinks from <strong>28.64M to 11.87M parameters</strong> while keeping all 18 block applications and the same 4.46 GFLOPs per image.</p>
-</section>
-
-<section id="results" class="section wrap">
-<small>Experiments · ImageNet-1K</small>
-<h2>Image classification</h2>
-<p>We train a separate model for each pass count from one to six. ConvNeXt leads at every count. But one pass runs ten blocks in ConvNeXt and as few as four repeated blocks in ViT-5. How do they compare at the same computational budget?</p>
-<div class="plots">
-<a href="static/images/passes.png"><img src="static/images/passes.png" loading="lazy" alt="ConvNeXt leads ViT-5 at each pass count from one to six"></a>
-<a href="static/images/compute.png"><img src="static/images/compute.png" loading="lazy" alt="Accuracy against GFLOPs. Four passes of ConvNeXt beat six passes of ViT-5 at similar cost."></a>
-</div>
-<p class="caption">The same training runs arranged by pass count and by inference cost. ViT-5 repeats either all six blocks or just the middle four.</p>
-<p>At roughly 10 GFLOPs, four passes of ConvNeXt reach <strong>81.53% top-1 accuracy</strong> against 79.50% for six passes of the strongest looped ViT. Extending ConvNeXt to six passes brings just 0.02 more points.</p>
-<div class="notes">
-<div><h3>At fixed compute</h3><p>Return to the two sequences above. Both models cost 4.46 GFLOPs per image. Learning three distinct blocks raises top-1 accuracy from 79.89% to 80.95%. Even at identical depth, the variety of operations matters.</p></div>
-<div><h3>At similar model size</h3><p>Compared with the feedforward ConvNeXt V2-Femto, our looped model gains 1.14 points but uses 5.6 times the FLOPs. Reusing weights can save storage while making inference more expensive.</p></div>
-</div>
-</section>
-
-<section id="dino" class="section wrap">
-<small>Experiments · Self-supervised learning</small>
-<h2>What do the features capture without labels?</h2>
-<p>We train both backbones with DINO, freeze their weights, then classify an image by the labels of its 20 closest neighbors. If similar objects end up near each other, this simple vote works well.</p>
-<table aria-label="DINO evaluation on ImageNet-1K">
-<thead><tr><th>Frozen backbone</th><th>GFLOPs</th><th>20-NN ↑</th><th>Linear ↑</th></tr></thead>
-<tbody><tr><th>Looped ViT-5</th><td>5.04</td><td>66.66%</td><td>66.81%</td></tr>
-<tr><th>Looped ConvNeXt</th><td>3.10</td><td>67.72%</td><td>70.59%</td></tr></tbody></table>
-<p>The 3.39M-parameter ConvNeXt leads the 3.74M-parameter ViT at all 15 checkpoints while using <strong>38% fewer inference FLOPs</strong>. Training a linear classifier on the frozen features widens the final gap to 3.78 points.</p>
-<figure><a href="static/images/dino.png"><img src="static/images/dino.png" loading="lazy" alt="DINO accuracy over 300 training epochs and at one to twelve test passes"></a>
-<figcaption>Both models train with six passes. At eight test passes, ConvNeXt retains nearly all its accuracy while the ViT class token loses 18.3 points. <a href="static/images/dino.png">View full size ↗</a></figcaption></figure>
-</section>
-
-<section id="generation" class="section wrap">
-<small>Experiments · ImageNet 256 × 256</small>
-<h2>Image generation from the same noise</h2>
-<p>Give both denoisers the same class and the same initial noise. Watch the broad patches of color turn into recognizable shapes. When can you first tell the butterfly from the hummingbird?</p>
-<figure class="animation" style="max-width:724px">
-<video width="724" height="178" muted playsinline loop controls preload="none" src="static/images/denoise_x0_sit_vs_conv.mp4" aria-label="Clean-image estimates from Looped SiT and Looped ConvNeXt across eight examples"></video>
-<div class="playback" hidden>
-<button type="button" class="toggle">Play</button>
-<input type="range" aria-label="Animation position" min="0" max="1000" value="0">
-<button type="button" class="restart">Replay</button>
-</div>
-<figcaption>Each frame shows an estimate of the clean image as sampling proceeds from noise (t = 1) to the final image (t = 0). Guidance scale 3.0. <a href="static/images/denoise_x0_sit_vs_conv.gif">Open original GIF &#8599;</a></figcaption>
-</figure>
-<h3>Compare the final samples</h3>
-<p>Look at the butterflies in the seventh pair. Even the tilt of the wings agrees. Zoom in to compare the antennae and the black markings along the lower wing.</p>
-<figure>
-<div id="pairs"><a href="static/images/samples.png"><img src="static/images/samples.png" alt="Eight generated pairs. Looped SiT above and Looped ConvNeXt below."></a></div>
-<figcaption><strong>Selected samples at guidance 3.0.</strong> Each column compares Looped SiT (top) with Looped ConvNeXt (bottom). <span id="hint"></span></figcaption>
-</figure>
-
-<h3>Where the denoiser loops matters</h3>
-<p>On a single 16 × 16 grid, the two architectures are close. In an hourglass network, the image shrinks to an 8 × 8 grid before expanding again. Running the loop at this coarsest scale cuts computation by roughly three quarters for both three-block models. Unguided FID improves from 22.34 to 18.93 for ConvNeXt and worsens from 21.86 to 24.85 for SiT.</p>
-<table aria-label="Hourglass generation results after 800,000 iterations">
-<thead><tr><th>Hourglass denoiser</th><th>Blocks × passes</th><th>FID ↓</th><th>Guided FID ↓</th></tr></thead>
-<tbody><tr><th>Looped SiT</th><td>6 × 4</td><td>24.97</td><td>4.67</td></tr>
-<tr><th>Looped ConvNeXt</th><td>3 × 4</td><td>18.93</td><td>3.80</td></tr></tbody></table>
-<p class="caption">The headline comparison uses six blocks for SiT (best setting) and three for ConvNeXt. Both are trained for 800K iterations. Guided FID uses a scale of 1.75.</p>
-</section>
-
-<section id="finetuning" class="section wrap">
-<small>Experiments · Fine-tuning</small>
-<h2>Can a pretrained ConvNet learn to loop?</h2>
-<p>We start with FCMAE-pretrained ConvNeXt V2 encoders that have never repeated a block. During fine-tuning, we run each stage twice with shared weights. Atto and Tiny improve over their published ImageNet scores by 0.64 and 0.31 points.</p>
-<p>Nano barely changes. Repeating only its last two stages raises accuracy from 81.89% to <strong>82.12%</strong> and uses 14.3% fewer FLOPs than repeating all four. The choice of stage matters even when the number of learned weights stays fixed.</p>
-</section>
-
-<section id="analysis" class="section wrap">
-<div class="split">
-<div><small>Analysis</small><h2>How far can a local filter see?</h2>
-<p>Follow the center cell in the first stage of our DINO model. Each pass runs two blocks, each with a 7 × 7 convolution. A single block reaches three cells in every direction. Two blocks reach six.</p>
-<p>After three passes the center can draw on a 37 × 37 region. By pass six it can reach the entire grid. The blue area shows which cells <em>can</em> contribute, regardless of how strongly they influence the output.</p></div>
-<div class="demo">
-<div class="grid" aria-hidden="true"><div id="field"></div></div>
-<strong id="coverage" aria-live="polite">37 × 37 of 56 × 56 cells</strong>
-<div class="controls">Pass <div id="passes" role="group" aria-label="Number of passes"></div></div>
-</div>
-</div>
+<section id="intro" class="abstract" aria-labelledby="intro-title">
 <div class="reading">
-<h3>Which pixels actually matter?</h3>
-<p>We measure how sensitive a central feature is to each input pixel. In stage three of the DINO model, the square accounting for half of the input-gradient magnitude grows from 3.2% to 10.8% of the image. The ViT also draws on a wider area over successive passes, even though attention can reach every patch from the start.</p>
-<p>Wider reach does not guarantee a preference for shape. Imagine a cat covered in elephant skin. A wider view reveals more of the cat’s outline and more of the skin texture. On images with conflicting cues, shape accounts for 32% of predictions matching either cue after single-pass training and 28–31% after training with two to five passes.</p>
-<h3>From branches to birds</h3>
-<p>Keep the trained weights fixed and change only the number of passes. In the bottom hummingbird example, the first matches land on branches. By pass six, Looped ConvNeXt pairs the birds’ heads and bodies. The ViT still picks out branches.</p></div>
-<figure><a href="static/images/matches.png"><img src="static/images/matches.png" loading="lazy" alt="Matched patches in hummingbird and T-shirt photographs at one, three, six and eight passes"></a>
-<figcaption>Lines connect corresponding patches in two photographs. Both DINO models trained with six passes. <a href="static/images/matches.png">View full size ↗</a></figcaption></figure>
+<h2 id="intro-title">Looped vision without self-attention</h2>
+<p>At comparable parameter counts, our looped ConvNets outperform the looped Transformers we tested in image recognition, self-supervised learning, and image generation.</p>
+<p>ConvNeXt V2-Tiny has 18 blocks. Using ten distinct blocks for all 18 applications reduces the model from 28.6M to 11.9M parameters, <strong>59% fewer at the same 4.46 GFLOPs per image.</strong></p>
+<p>The smaller ConvNet reaches 80.95% ImageNet-1K top-1 accuracy. Our strongest looped ViT reaches 79.50% at 10.11 GFLOPs, more than twice the ConvNet’s inference cost.</p>
+</div>
+</section>
 
-<h3>What happens inside the loop?</h3>
-<p>Follow a single golden retriever through sampling. Pause near t = 0.6 and read each row from left to right. The dog's outline is already visible after the first pass. Watch how its face and legs change as the same blocks run again.</p>
-<figure class="animation" style="max-width:588px">
-<video width="588" height="276" muted playsinline loop controls preload="none" src="static/images/paired_passes_207_20.mp4" aria-label="Golden retriever predictions after each of four passes in Looped SiT and Looped ConvNeXt"></video>
+<!-- BEGIN butterfly intuition -->
+<section id="butterfly-intuition" class="section wrap" aria-labelledby="butterfly-intuition-title">
+<h2 id="butterfly-intuition-title">Information flow through local filters</h2>
+<p>Choose a step to inspect, or select Full film to watch the whole explanation.</p>
+
+
+<figure class="animation butterfly-animation bf-information-flow bf-compact" data-bf-guided aria-labelledby="bf-information-flow-title">
+<h3 id="bf-information-flow-title" class="bf-film-title">Local context across loops</h3>
+<video width="1920" height="1080" muted playsinline controls preload="none" poster="static/images/butterfly_information_flow.png?v=guided68" src="static/images/butterfly_information_flow.mp4?v=guided68-range" aria-label="Trace one neighbor to its earlier patch, see why seven by seven becomes thirteen by thirteen, and follow the marked wing point into the center’s reach after six block executions." aria-describedby="bf-information-flow-caption"></video>
+<div class="bf-guided-controls" hidden>
+<div class="bf-chapters" role="group" aria-label="Four explanation steps">
+<!-- BEGIN guided chapters -->
+<button type="button" data-bf-chapter="0" data-start="5" data-end="12.5" data-still="11" data-caption="One 7 × 7 block combines nearby starting features, giving the center a 7 × 7 reach." aria-pressed="true">One local update</button>
+<button type="button" data-bf-chapter="1" data-start="13" data-end="19.6" data-still="18.5" data-caption="Neighbor N was updated too. Its own 7 × 7 patch is shifted toward the wing." aria-pressed="false">A neighbor brings context</button>
+<button type="button" data-bf-chapter="2" data-start="20" data-end="37.5" data-still="37.2" data-caption="Shifted patches overlap. Combining all valid neighbors gives 13 × 13 reach while the local window stays 7 × 7." aria-pressed="false">Combine the shifted patches</button>
+<button type="button" data-bf-chapter="3" data-start="38" data-end="65.6" data-still="65.2" data-caption="A and B reuse their weights. After six local updates, a valid path connects the wing detail to the center." aria-pressed="false">The wing detail can reach the center</button>
+<!-- END guided chapters -->
+</div>
+<div class="bf-guided-actions">
+<div class="bf-film-modes" role="group" aria-label="Recorded animation playback mode"><button type="button" data-bf-film-mode="step" aria-pressed="true">One step</button><button type="button" data-bf-film-mode="full" aria-pressed="false">Full film</button></div>
+<button type="button" data-bf-film-toggle aria-pressed="false">Play</button><button type="button" data-bf-film-reset>Reset</button>
+<label class="bf-film-speed">Speed <select data-bf-film-speed aria-label="Recorded animation speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<label class="bf-film-repeat"><input type="checkbox" data-bf-film-repeat disabled> Repeat</label>
+</div>
+<p class="bf-film-status" data-bf-film-status role="status" aria-live="polite">Ready · ONE STEP · stops after step 1</p>
+</div>
+<figcaption id="bf-information-flow-caption">
+<p data-bf-guided-caption aria-live="polite">One 7 × 7 block combines nearby starting features, giving the center a 7 × 7 reach.</p>
+<p class="bf-film-scope">Schematic paths, not measured activations. Global normalization omitted.</p>
+<div class="bf-film-downloads" role="group" aria-label="Download the information flow animation"><a href="static/images/butterfly_information_flow.mp4?v=guided68-range" download="butterfly_information_flow.mp4">MP4 · 1080p / 60 fps <span aria-hidden="true">↓</span></a><a href="static/images/butterfly_information_flow.gif?v=guided68" download="butterfly_information_flow.gif">GIF · 720p / 20 fps <span aria-hidden="true">↓</span></a></div>
+</figcaption>
+</figure>
+
+<details class="bf-explorer" id="bf-explorer">
+<summary>Explore blocks and loops</summary>
+<p class="bf-explorer-link"><a href="interactive.html" target="_blank" rel="noopener">Open the full-size interactive explorer ↗</a></p>
+<figure id="bf-interactive" class="bf-wide" aria-label="Interactive blocks and loops explorer">
+  <div class="bf-shell">
+    <div class="bf-heading">
+      <h3>Blocks and loops</h3>
+      <span class="bf-kernel" data-bf="grid-label">224px image → 56 × 56 features</span>
+    </div>
+    <details class="bf-settings" data-bf="settings" open>
+      <summary>Model &amp; image settings <span data-bf="settings-label">2 blocks · 3 loops</span></summary>
+      <div class="bf-controls">
+        <div class="bf-control">
+          <label for="bf-blocks"><span>Distinct blocks</span><output data-bf="block-label" for="bf-blocks">2</output></label>
+          <input id="bf-blocks" data-bf="blocks" type="range" min="1" max="6" step="1" value="2" aria-label="Distinct blocks">
+        </div>
+        <div class="bf-control bf-loop-control">
+          <label for="bf-passes"><span>Loops</span><output data-bf="pass-label" for="bf-passes">3</output></label>
+          <input id="bf-passes" data-bf="passes" type="range" min="1" max="6" step="1" value="3" aria-label="Number of loops">
+        </div>
+        <label class="bf-resolution" for="bf-image-size" title="The stem reduces each image axis by four to form the feature grid.">Image size <select id="bf-image-size" data-bf="image-size" aria-label="Image resolution and feature grid"><option value="112">112 × 112</option><option value="224" selected>224 × 224</option><option value="448">448 × 448</option></select></label>
+        <div class="bf-compare">
+          <span class="bf-mini-label">SAME 6 EXECUTIONS</span>
+          <div class="bf-presets" role="group" aria-label="Equal-computation examples">
+            <button type="button" data-bf-preset="1,6" aria-label="1 block, 6 loops" aria-pressed="false">1 × 6</button>
+            <button type="button" data-bf-preset="2,3" aria-label="2 blocks, 3 loops" aria-pressed="true">2 × 3</button>
+            <button type="button" data-bf-preset="3,2" aria-label="3 blocks, 2 loops" aria-pressed="false">3 × 2</button>
+            <button type="button" data-bf-preset="6,1" aria-label="6 blocks, 1 loop" aria-pressed="false">6 × 1</button>
+          </div>
+        </div>
+        <p class="bf-insight" data-bf="insight">More blocks add learned weights. More loops reuse them and add computation.</p>
+      </div>
+    </details>
+    <div class="bf-stage">
+      <div class="bf-stage-toolbar">
+        <div class="bf-view-switch" role="tablist" aria-label="Visualization view">
+          <button type="button" id="bf-tab-depth" data-bf-view="depth" role="tab" aria-selected="true" aria-controls="bf-canvas-pane" tabindex="0">3D depth</button>
+          <button type="button" id="bf-tab-image" data-bf-view="image" role="tab" aria-selected="false" aria-controls="bf-canvas-pane" tabindex="-1">Butterfly</button>
+          <button type="button" id="bf-tab-relay" data-bf-view="relay" role="tab" aria-selected="false" aria-controls="bf-relay-pane" tabindex="-1">Neighbor trace</button>
+        </div>
+        <div class="bf-stage-actions">
+          <button type="button" data-bf="center" class="bf-center" aria-label="Center selected feature">Center</button>
+          <label class="bf-speed">Pace <select data-bf="speed" aria-label="Animation speed"><option value="0.65">Slow</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label>
+        </div>
+      </div>
+      <div id="bf-canvas-pane" data-bf="canvas-pane" class="bf-visual-pane" role="tabpanel" aria-labelledby="bf-tab-depth">
+        <canvas width="1000" height="290" data-bf="canvas" data-image="static/images/butterfly-reference.jpg" tabindex="0" role="img" aria-describedby="bf-canvas-help">Interactive butterfly computation. Enable JavaScript to compare blocks and loops.</canvas>
+      </div>
+      <div id="bf-relay-pane" data-bf="relay-pane" class="bf-visual-pane bf-relay-pane" role="tabpanel" aria-labelledby="bf-tab-relay" hidden>
+        <div data-bf="relay" class="bf-relay"></div>
+        <div class="bf-flow-caption"><span data-bf="phase" class="bf-phase">Follow the wing point</span><p data-bf="flow-note">Choose One block, then Play. Watch when the wing point comes within reach.</p></div>
+      </div>
+      <div class="bf-view-meta">
+        <p data-bf="wing-note" class="bf-wing-note" data-reached="false">Wing point: outside reach.</p>
+        <p id="bf-canvas-help" class="bf-help">Select a target · arrow keys move it · Home centers it</p>
+      </div>
+    </div>
+    <div class="bf-status-metrics">
+      <p class="bf-playback-status" data-bf="playback-status" role="status" aria-live="polite" aria-atomic="true">Ready · ONE BLOCK · next A</p>
+      <div class="bf-metrics" aria-label="Current computation">
+        <div><span>Weight sets</span><output data-bf="weights">2</output></div>
+        <div><span>Completed</span><output><b data-bf="done">0</b><small> / <span data-bf="total">6</span></small></output></div>
+        <div class="bf-reach-metric"><span>Reach</span><output data-bf="extent">1 × 1</output></div>
+      </div>
+    </div>
+    <div class="bf-playback">
+      <div class="bf-mode-group" role="group" aria-label="Playback scope"><button type="button" data-bf-mode="single" aria-pressed="true">One block</button><button type="button" data-bf-mode="sequence" aria-pressed="false">Full sequence</button></div>
+      <button type="button" data-bf="play" class="bf-play bf-primary-play" aria-pressed="false">Play</button>
+      <button type="button" data-bf="reset" class="bf-reset">Reset</button>
+      <div class="bf-scrubber"><label for="bf-step"><span data-bf="step-label">Starting features</span><span data-bf="step-count">0 / 6</span></label><input id="bf-step" data-bf="step" type="range" min="0" max="6" step="1" value="0" aria-label="Computation step"></div>
+    </div>
+    <div class="bf-program">
+      <div class="bf-program-heading"><span class="bf-mini-label">SAME LETTER = SAME WEIGHTS</span><span data-bf="program-label">A → B, repeated 3 times</span></div>
+      <div data-bf="sequence" class="bf-sequence" aria-label="Unrolled block sequence"></div>
+      <p class="bf-note bf-sr-only" data-bf="note">Start with one feature. The next 7 × 7 operation gathers information from its neighbors.</p>
+    </div>
+  </div>
+  <figcaption class="bf-scope">Fixed 7 × 7 kernels. Gold: possible reach · cyan: local window and neighbor N · coral: fixed wing point. Schematic dependencies; global normalization omitted.</figcaption>
+  <span class="bf-sr-only" data-bf="announcement" aria-live="polite" aria-atomic="true"></span>
+</figure>
+</details>
+
+
+</section>
+<!-- END butterfly intuition -->
+
+<section id="results" class="section wrap" aria-labelledby="results-title">
+<h2 id="results-title">Image classification</h2>
+<p>Increasing the pass count from one to six improves ViT-5’s ImageNet-1K top-1 accuracy by 4.15 percentage points when the middle four blocks are looped. Looped ConvNeXt gains 1.93 points and has higher accuracy at every pass count from one to six.</p>
+<figure>
+<div class="plots">
+<a data-enlarge href="static/images/passes.png" data-title="Top-1 accuracy at each training pass count, one through six">
+<img src="static/images/research/classification-passes-readable.svg" alt="Top-1 accuracy at each training pass count, one through six" loading="lazy" decoding="async" width="960" height="960">
+</a>
+<div class="figure-panel">
+<a data-enlarge href="static/images/research/compute-labeled.webp" data-title="Accuracy versus inference GFLOPs: four-pass ConvNeXt and six-pass middle-loop ViT-5">
+<img src="static/images/research/classification-compute-readable.svg" alt="Accuracy versus inference GFLOPs: four-pass ConvNeXt and six-pass middle-loop ViT-5" loading="lazy" decoding="async" width="960" height="960">
+</a>
+</div>
+</div>
+<figcaption>Each point is a separately trained model. The two plots show the same runs, first by pass count and then by inference FLOPs. In ViT-5, we repeat either the middle four blocks or all six. We train and evaluate both families on the same JPEG-75 copy of ImageNet in this sweep.</figcaption>
+</figure>
+<p>Beyond three passes, ViT-5 accuracy continues to improve when only the middle four blocks are repeated. Repeating all six blocks reduces accuracy.</p>
+<h3>Accuracy and inference cost</h3>
+<p>At roughly 10 GFLOPs per image, <strong>four passes through every ConvNeXt stage reach 81.53%, compared with 79.50% for six passes through the middle of ViT-5.</strong> Two additional ConvNeXt passes improve accuracy by 0.02 points. The four-pass ConvNeXt uses 32.9% fewer FLOPs than its six-pass counterpart.</p>
+<p>At a fixed budget of nine block applications in stage 3, learning three blocks and applying them three times improves accuracy by about one point over applying one block nine times. Both models use 4.46 GFLOPs.</p>
+</section>
+
+<section id="dino" class="section wrap" aria-labelledby="dino-title">
+<h2 id="dino-title">Self-supervised learning</h2>
+<p>We train both backbones with DINO for 300 epochs without labels, then freeze the teachers. We evaluate the frozen features with a 20-nearest-neighbor classifier and a trained linear classifier, both using labels.</p>
+<div class="table-scroll" role="region" aria-label="DINO evaluation on ImageNet-1K" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Frozen backbone</th>
+<th scope="col">Parameters</th>
+<th scope="col">GFLOPs</th>
+<th scope="col">20-NN</th>
+<th scope="col">Linear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Looped ViT-5</th>
+<td>3.74M</td>
+<td>5.04</td>
+<td>66.66%</td>
+<td>66.81%</td>
+</tr>
+<tr class="convnext-row">
+<th scope="row">Looped ConvNeXt</th>
+<td>3.39M</td>
+<td>3.10</td>
+<td>
+<strong>67.72%</strong>
+</td>
+<td>
+<strong>70.59%</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Looped ConvNeXt has higher nearest-neighbor accuracy at all 15 evaluated checkpoints with 38% fewer inference FLOPs. The linear-classification gap is 3.78 points.</p>
+<figure class="dino-curves">
+<a data-enlarge href="static/images/dino.png" data-title="DINO nearest-neighbor accuracy across training epochs and one to twelve test-time passes">
+<img src="static/images/research/dino-readable.svg" alt="DINO nearest-neighbor accuracy across training epochs and one to twelve test-time passes" loading="lazy" decoding="async" width="1550" height="971">
+</a>
+<figcaption>Both DINO models were trained with six passes. The test-time sweep varies the pass count with weights frozen. A seventh pass raises ConvNeXt’s accuracy from 67.72% to 67.95%; at eight passes, it retains its six-pass accuracy.</figcaption>
+</figure>
+</section>
+
+<section id="dense-features" class="section wrap" aria-labelledby="dense-features-title">
+<h2 id="dense-features-title">Dense features and correspondences</h2>
+<p>We keep features at each spatial location to match patches across photographs.</p>
+<figure class="correspondence-figure">
+<a data-enlarge href="static/images/research/correspondence.webp" data-title="Patch matches for T-shirts, mushrooms, flies and hummingbirds; gray ViT-5 above blue ConvNeXt">
+<img src="static/images/research/correspondence.webp" alt="Patch matches for T-shirts, mushrooms, flies and hummingbirds; gray ViT-5 above blue ConvNeXt" loading="lazy" decoding="async" width="2061" height="545">
+</a>
+<figcaption>Neither model was trained to match patches. The first principal component selects the bright patches. We then match their original features by minimizing the total Euclidean distance. After suppressing nearby matches, we keep the same number for both models.</figcaption>
+</figure>
+<p>The blue correspondences connect the lettering across T-shirts with different words. Mushroom correspondences connect the caps and stems at different heights.</p>
+<details class="deep-dive">
+<summary>PCA feature maps and readouts</summary>
+<div class="deep-dive-content">
+<p>We adapt the principal component analysis (PCA) visualization from DINOv2. The first principal component defines an object mask, and a second PCA within the mask defines the colors.</p>
+<figure>
+<a data-enlarge href="static/images/research/pca-main.webp" data-title="Input, Looped ConvNeXt, and Looped ViT-5 PCA maps, including held-out images in each group">
+<img src="static/images/research/pca-main.webp" alt="Input, Looped ConvNeXt, and Looped ViT-5 PCA maps, including held-out images in each group" loading="lazy" decoding="async" width="2800" height="1739">
+</a>
+<figcaption>The frozen 3.4M-parameter ConvNeXt uses separate readouts for the mask and colors; ViT-5 is read at pass five. For each model and group, both PCAs are fitted on six images and projected onto two more. The grid shows three fitting images and one held-out image. Colors are comparable only within the same row and group.</figcaption>
+</figure>
+<div class="figure-links" aria-label="Enlarge a PCA group">
+<a data-enlarge href="static/images/research/pca-birds-airplanes.webp" data-title="PCA maps: Birds and airplanes">Birds and airplanes</a>
+<a data-enlarge href="static/images/research/pca-elephants.webp" data-title="PCA maps: Elephants">Elephants</a>
+<a data-enlarge href="static/images/research/pca-horses.webp" data-title="PCA maps: Horses">Horses</a>
+<a data-enlarge href="static/images/research/pca-vehicles.webp" data-title="PCA maps: Vehicles">Vehicles</a>
+</div>
+<p>The red car, Jeep, and toy car have turquoise wheels in the ConvNeXt row. The bus wheels remain visible where the mask excludes much of its body. Elephant legs are retained, while the tusks are lost.</p>
+<p>The horse figurine’s head has colors similar to the photographed horses’ heads, although the figurine was held out of the PCA fit.</p>
+<p>The two networks produce maps of comparable quality. ConvNeXt retains less background around the first bird; ViT fills in more of the bus.</p>
+<p class="caption">For ConvNeXt we combine shifted windows, two input sizes and their mirror images. For ViT-5 we use five input sizes. Neither model uses a learned upsampler.</p>
+<details>
+<summary>PCA readout comparisons</summary>
+<p>The ConvNet was trained with six passes per stage. All readout comparisons use the same frozen weights.</p>
+<div class="figure-tabs" data-tabs>
+<div class="tab-list" role="tablist" aria-label="PCA readout examples">
+<button type="button" role="tab" id="pca-tab-earlier" aria-controls="pca-earlier" aria-selected="true" tabindex="0">Readout depth</button>
+<button type="button" role="tab" id="pca-tab-readouts" aria-controls="pca-readouts" aria-selected="false" tabindex="-1">Other readouts</button>
+<button type="button" role="tab" id="pca-tab-more" aria-controls="pca-more" aria-selected="false" tabindex="-1">More images</button>
+<button type="button" role="tab" id="pca-tab-imagenet" aria-controls="pca-imagenet" aria-selected="false" tabindex="-1">ImageNet</button>
+</div>
+<div class="tab-panel" id="pca-earlier" role="tabpanel" aria-labelledby="pca-tab-earlier">
+<figure>
+<a data-enlarge href="static/images/research/pca-passes.webp" data-title="PCA comparisons using two readouts, no early exit, and the last pass">
+<img src="static/images/research/pca-passes.webp" alt="PCA comparisons using two readouts, no early exit, and the last pass" loading="lazy" decoding="async" width="2800" height="2227">
+</a>
+<figcaption>The final-pass mask excludes most of the airplane and retains mainly the bus wheels. Earlier mask readouts retain more of both objects.</figcaption>
+</figure>
+<p>The mask readout uses four passes through stage 3 and one through stage 4. The color readout uses six passes through stage 3 and three through stage 4. Weights remain frozen. A shared PCA supports part comparisons across images within a group. Whether intermediate readouts from an unlooped ConvNet perform as well remains untested.</p>
+</div>
+<div class="tab-panel" id="pca-readouts" role="tabpanel" aria-labelledby="pca-tab-readouts" hidden>
+<figure>
+<a data-enlarge href="static/images/research/pca-strategies.webp" data-title="Other PCA readouts" data-pin="static/images/research/pca-strategies-input.webp">
+<img src="static/images/research/pca-strategies.webp" loading="lazy" decoding="async" alt="Five alternative PCA readouts, including spectral embedding and random initialization" width="2800" height="3202">
+</a>
+<figcaption>Stage 3 alone captures much of the car body, while combining three stages leaves holes. A randomly initialized network can also recover a horse’s outline in some examples.</figcaption>
+</figure>
+</div>
+<div class="tab-panel" id="pca-more" role="tabpanel" aria-labelledby="pca-tab-more" hidden>
+<figure>
+<a data-enlarge href="static/images/research/pca-more.webp" data-title="Further PCA examples: toy airplane, elephant drawing, rocking horse and red car">
+<img src="static/images/research/pca-more.webp" alt="Further PCA examples: toy airplane, elephant drawing, rocking horse and red car" loading="lazy" decoding="async" width="2800" height="2227">
+</a>
+<figcaption>The toy airplane has a plain background; the airliner is on a runway. Combining three stages retains some runway pixels. The elephant drawing loses part of its trunk.</figcaption>
+</figure>
+</div>
+<div class="tab-panel" id="pca-imagenet" role="tabpanel" aria-labelledby="pca-tab-imagenet" hidden>
+<figure>
+<a data-enlarge href="static/images/research/pca-imagenet.webp" data-title="Retriever, robin, airliner and sports-car PCA maps with fixed color-sampling swatches">
+<img src="static/images/research/pca-imagenet.webp" alt="Retriever, robin, airliner and sports-car PCA maps with fixed color-sampling swatches" loading="lazy" decoding="async" width="2800" height="1648">
+</a>
+<figcaption>The two wings of the held-out airliner receive different colors within the same image. Colors are comparable only within the same row and category.</figcaption>
+</figure>
+<details>
+<summary>Color interpretation</summary>
+<p>Each square gives the mean color in an 11 × 11 window around a point in the 224-pixel crop. We average only pixels inside the mask. An empty square means more than half the window falls outside it. A dash marks a part we cannot see. The split square shows one point per wing. The first set of squares refers to stage 4 alone.</p>
+<p>An AI agent selected the points after viewing the maps. Their locations remain fixed across all rows. The fin and wing annotations illustrate a failure. These examples are qualitative and are not used to score part correspondence.</p>
+</details>
+</div>
+</div>
+</details>
+</div>
+</details>
+</section>
+
+<section id="generation" class="section wrap" aria-labelledby="generation-title">
+<h2 id="generation-title">Image generation from shared noise</h2>
+<p>Looped SiT and Looped ConvNeXt generate ImageNet images at 256 × 256 from the same class label and initial noise.</p>
+<figure class="generation-animation">
+<div class="generation-sequence" data-gif role="group" aria-label="Generation examples A">
+<a data-enlarge href="static/images/denoise_x0_sit_vs_conv_a.gif" data-title="Generation examples A: Looped SiT (top) and Looped ConvNeXt (bottom)">
+<picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="static/images/research/generation-a-poster.webp">
+<img src="static/images/denoise_x0_sit_vs_conv_a.gif" data-animated-src="static/images/denoise_x0_sit_vs_conv_a.gif" data-still-src="static/images/research/generation-a-poster.webp" alt="Generation examples A: Looped SiT on the top row and Looped ConvNeXt on the bottom row, using matching class labels and noise seeds" loading="lazy" decoding="async" width="1232" height="560">
+</picture>
+</a>
+<div class="playback gif-controls" hidden>
+<button type="button" data-gif-toggle aria-pressed="true">Stop animation</button>
+<a href="static/images/denoise_x0_sit_vs_conv_a.gif">Open GIF ↗</a>
+</div>
+</div>
+<div class="generation-sequence" data-gif role="group" aria-label="Generation examples B">
+<a data-enlarge href="static/images/denoise_x0_sit_vs_conv_b.gif" data-title="Generation examples B: Looped SiT (top) and Looped ConvNeXt (bottom)">
+<picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="static/images/research/generation-b-poster.webp">
+<img src="static/images/denoise_x0_sit_vs_conv_b.gif" data-animated-src="static/images/denoise_x0_sit_vs_conv_b.gif" data-still-src="static/images/research/generation-b-poster.webp" alt="Generation examples B: Looped SiT on the top row and Looped ConvNeXt on the bottom row, using matching class labels and noise seeds" loading="lazy" decoding="async" width="1232" height="560">
+</picture>
+</a>
+<div class="playback gif-controls" hidden>
+<button type="button" data-gif-toggle aria-pressed="true">Stop animation</button>
+<a href="static/images/denoise_x0_sit_vs_conv_b.gif">Open GIF ↗</a>
+</div>
+</div>
+<figcaption><strong>Looped SiT (top) · Looped ConvNeXt (bottom).</strong> Clean-image estimates evolve from noise (t = 1) to the final sample (t = 0), with classifier-free guidance at w = 3.
+</figcaption>
+</figure>
+<details>
+<summary>Inspect final samples</summary>
+<figure class="sample-gallery">
+<div id="pairs">
+<a href="static/images/samples.png">
+<img src="static/images/samples.png" loading="lazy" alt="Eight named pairs of final samples: Looped SiT above Looped ConvNeXt, including corgi and butterfly" width="4058" height="986">
+</a>
+</div>
+<figcaption>Selected samples at w = 3. Both hourglass models run four passes. Looped SiT repeats six blocks (103.7M parameters, 19.8 GFLOPs per evaluation). Looped ConvNeXt repeats three (103.5M, 18.3 GFLOPs). <span id="hint">
+</span>
+</figcaption>
+</figure>
+<p>The selected butterfly samples share the same wing orientation. Antennae and fine black markings on the lower wing are less distinct in the SiT sample. The SiT corgi in the second column has an apparently split snout.</p>
+</details>
+<details>
+<summary>Additional generation pairs</summary>
+<figure>
+<a data-enlarge href="static/images/research/generation-more.webp" data-title="Four rows of paired hourglass generations, including volcanoes; unguided above guidance w = 3">
+<img src="static/images/research/generation-more.webp" alt="Four rows of paired hourglass generations, including volcanoes; unguided above guidance w = 3" loading="lazy" decoding="async" width="2800" height="1368">
+</a>
+</figure>
+<p class="caption">Each pair also shares the noise added at every sampling step. The top two rows use no guidance. The bottom two use w = 3.</p>
+<p>The paired volcano samples share mountain shape, smoke direction, and sunlit foreground, although these details are not specified by the class label.</p>
+</details>
+<p class="section-preview">The three-block hourglass ConvNeXt reaches a guided FID-50K of <strong>3.80</strong>, compared with <strong>4.67</strong> for six-block hourglass SiT. Both train for 800K iterations with roughly 104M parameters; guidance is w = 1.75.</p>
+<details class="deep-dive">
+<summary>Layouts and training budgets</summary>
+<div class="deep-dive-content">
+<h3>The effect of hierarchical layouts</h3>
+<p>On a single 16 × 16 grid, the two three-block denoisers differ by less than half a point in unguided FID. An hourglass layout runs the loop on an 8 × 8 grid and reduces FLOPs per evaluation by roughly three quarters for both models.</p>
+<div class="table-scroll" role="region" aria-label="Generation at 800K iterations" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Layout</th>
+<th scope="col">Model</th>
+<th scope="col">Blocks × passes</th>
+<th scope="col">GFLOPs</th>
+<th scope="col">FID ↓</th>
+<th scope="col">Guided FID ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Isotropic</th>
+<td>SiT</td>
+<td>3 × 4</td>
+<td>68.85</td>
+<td>
+<strong>21.86</strong>
+</td>
+<td>
+<strong>5.11</strong>
+</td>
+</tr>
+<tr class="convnext-row">
+<th scope="row">Isotropic</th>
+<td>ConvNeXt</td>
+<td>3 × 4</td>
+<td>69.74</td>
+<td>22.34</td>
+<td>5.19</td>
+</tr>
+<tr class="pair-start">
+<th scope="row">Hourglass</th>
+<td>SiT</td>
+<td>3 × 4</td>
+<td>19.53</td>
+<td>24.85</td>
+<td>4.91</td>
+</tr>
+<tr class="convnext-row">
+<th scope="row">Hourglass</th>
+<td>ConvNeXt</td>
+<td>3 × 4</td>
+<td>18.28</td>
+<td>
+<strong>18.93</strong>
+</td>
+<td>
+<strong>3.80</strong>
+</td>
+</tr>
+<tr class="pair-start">
+<th scope="row">Hourglass</th>
+<td>SiT</td>
+<td>6 × 4</td>
+<td>19.79</td>
+<td>24.97</td>
+<td>4.67</td>
+</tr>
+<tr class="convnext-row">
+<th scope="row">Hourglass</th>
+<td>ConvNeXt</td>
+<td>6 × 4</td>
+<td>18.26</td>
+<td>
+<strong>18.68</strong>
+</td>
+<td>
+<strong>3.82</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">ImageNet 256 × 256. We train each model for 800K iterations with roughly 104M parameters. For FID-50K we use a 250-step SDE sampler and set w = 1.75 for guided sampling. GFLOPs are per denoiser evaluation. Bold marks the lower FID in each pair.</p>
+<p>Moving the loop to the coarser grid improves unguided FID for ConvNeXt and worsens it for SiT. With the same hourglass layout, ConvNeXt leads with both three and six blocks in the loop. The hourglass ConvNeXt also carries a state for each block across passes. The contribution of convolution alone remains unresolved.</p>
+<h3>Loop count and training compute</h3>
+<p>We compare eight passes through the same three ConvNeXt blocks with longer training of the four-pass model.</p>
+<figure class="plot-wide">
+<a class="desktop-only" data-enlarge href="static/images/research/generation-curves.webp" data-title="Four-panel FID-10K and Inception Score curves by training iterations and compute">
+<img src="static/images/research/generation-curves.webp" alt="Four-panel FID-10K and Inception Score curves by training iterations and compute" loading="lazy" decoding="async" width="2030" height="615">
+</a>
+<div class="mobile-only curve-stack">
+<div class="plot-key" role="group" aria-label="Generation curve legend">
+<span><i class="plot-key-swatch model-sit is-outline" aria-hidden="true"></i>SiT · isotropic 3 × 4</span>
+<span><i class="plot-key-swatch model-sit is-dashed" aria-hidden="true"></i>SiT · hourglass 6 × 4</span>
+<span><i class="plot-key-swatch model-convnext" aria-hidden="true"></i>ConvNeXt · hourglass 3 × 4</span>
+<span><i class="plot-key-swatch model-convnext is-dashed" aria-hidden="true"></i>ConvNeXt · hourglass 6 × 4</span>
+<span><i class="plot-key-swatch model-convnext is-dotted" aria-hidden="true"></i>ConvNeXt · hourglass 3 × 8</span>
+<span class="plot-key-note">Blocks × passes. Thick lines: 104M parameters; thin lines: 33–35M.</span>
+</div>
+<a data-enlarge href="static/images/research/generation-curves-fid.webp" data-title="FID-10K against training iterations and compute, four-pass and eight-pass models">
+<img src="static/images/research/generation-curves-fid.webp" alt="FID-10K against training iterations and compute, four-pass and eight-pass models" loading="lazy" decoding="async" width="1017" height="571">
+</a>
+<a data-enlarge href="static/images/research/generation-curves-inception.webp" data-title="Inception Score against training iterations and compute, four-pass and eight-pass models">
+<img src="static/images/research/generation-curves-inception.webp" alt="Inception Score against training iterations and compute, four-pass and eight-pass models" loading="lazy" decoding="async" width="1013" height="571">
+</a>
+</div>
+<figcaption>The thick blue curves show four passes (solid) and eight passes (dashed). Evaluation uses 10,000 unguided samples and a 50-step ODE sampler. These curves report FID-10K; the table reports FID-50K.</figcaption>
+</figure>
+<p>At 800K iterations, eight passes achieve lower FID and a higher Inception Score, at 28.47 GFLOPs per evaluation compared with 18.28 for four passes. Eight passes for 500K iterations and four passes for 800K have nearly equal compute when estimated as iterations multiplied by GFLOPs per evaluation. At this budget, the four-pass model achieves lower FID and a higher Inception Score.</p>
+</div>
+</details>
+</section>
+
+<section id="analysis" class="section wrap" aria-labelledby="analysis-title">
+<h2 id="analysis-title">Receptive-field growth</h2>
+<p>Input-gradient maps measure how strongly each input pixel affects a central feature.</p>
+<details class="deep-dive">
+<summary>Spatial reach and shape</summary>
+<div class="deep-dive-content">
+<h3>Effective receptive fields</h3>
+<div class="figure-tabs" data-tabs>
+<div class="tab-list" role="tablist" aria-label="Receptive-field training setting">
+<button type="button" role="tab" id="fields-tab-dino" aria-selected="true" aria-controls="fields-dino" tabindex="0">DINO</button>
+<button type="button" role="tab" id="fields-tab-supervised" aria-selected="false" aria-controls="fields-supervised" tabindex="-1">Supervised</button>
+</div>
+<div class="tab-panel" id="fields-dino" role="tabpanel" aria-labelledby="fields-tab-dino">
+<figure>
+<a data-enlarge href="static/images/research/fields-dino.webp" data-title="DINO input-gradient maps across passes: ConvNeXt stage 3, ViT-5, and ConvNeXt stage 4">
+<img src="static/images/research/fields-dino.webp" alt="DINO input-gradient maps across passes: ConvNeXt stage 3, ViT-5, and ConvNeXt stage 4" loading="lazy" decoding="async" width="868" height="683">
+</a>
+</figure>
+</div>
+<div class="tab-panel" id="fields-supervised" role="tabpanel" aria-labelledby="fields-tab-supervised" hidden>
+<figure>
+<a data-enlarge href="static/images/research/fields-supervised.webp" data-title="Supervised input-gradient maps of Looped ConvNeXt and Looped ViT-5 across passes">
+<img src="static/images/research/fields-supervised.webp" alt="Supervised input-gradient maps of Looped ConvNeXt and Looped ViT-5 across passes" loading="lazy" decoding="async" width="869" height="683">
+</a>
+</figure>
+</div>
+<p class="caption">We find the smallest square centered on the feature that accounts for at least half of the input-gradient magnitude. Its label gives the fraction of the image it covers.</p>
+</div>
+<p>Despite global attention, the ViT’s effective receptive field grows with repeated passes. The central square accounting for half the input-gradient magnitude expands from 1.8% of the image after one pass to 18% after six.</p>
+<h3>Shape and texture bias</h3>
+<p>A larger receptive field provides more spatial context, but need not increase shape preference.</p>
+<figure class="plot-wide">
+<a data-enlarge href="static/images/research/shape-texture.webp" data-title="Shape preference at matched pass counts and relative accuracy under image manipulations, including hatched offset patch-drop condition">
+<img src="static/images/research/shape-texture.webp" alt="Shape preference at matched pass counts and relative accuracy under image manipulations, including hatched offset patch-drop condition" loading="lazy" decoding="async" width="2030" height="613">
+</a>
+<figcaption>On 1,200 cue-conflict images, we count how often the prediction follows shape among predictions that agree with either cue. On the right, we divide accuracy after each manipulation by that model’s clean accuracy on the same 10,000 images.</figcaption>
+</figure>
+<p>Our four-pass ConvNeXt is more accurate than its single-pass counterpart, yet the two follow shape about as often (30% vs. 32%). The looped ViTs follow shape more often at every matched pass count. All the models still favor texture.</p>
+<p>ConvNeXt is more sensitive to blur; ViT is more sensitive to high-pass filtering. Shifting the patch-drop grid reduces the six-pass ViT’s retained accuracy from 83% to 61% of its clean accuracy. The four-pass ConvNeXt changes from 88% to 89%.</p>
+
+</div>
+</details>
+</section>
+
+<section id="early-exit" class="section wrap" aria-labelledby="early-exit-title">
+<h2 id="early-exit-title">Early exits</h2>
+<p class="section-preview">One fewer pass saves <strong>10.7% of classifier FLOPs</strong> for a 0.04-point drop in top-1 accuracy. After 50K iterations of exit-loss fine-tuning, one fewer generator pass saves <strong>13.9% of FLOPs per denoiser evaluation</strong>, with guided FID-10K changing from 6.19 to 6.51.</p>
+<details class="deep-dive">
+<summary>Classifier and generator experiments</summary>
+<div class="deep-dive-content">
+<div class="classifier-exit split">
+<div>
+<p>Our smallest classifier is trained with six passes through stage 3. At test time, we keep its weights and classifier fixed and reduce only the pass count.</p>
+</div>
+<figure class="classifier-exit-figure">
+<a data-enlarge href="static/images/research/classifier-exit.webp" data-title="Classifier accuracy across stage-3 test-time passes; five and six passes are highlighted">
+<img src="static/images/research/classifier-exit-readable.svg" alt="Classifier accuracy across stage-3 test-time passes; five and six passes are highlighted" loading="lazy" decoding="async" width="706" height="739">
+</a>
+<figcaption>The <a href="static/paper.pdf">supplement</a> reports stage-wise pass-count ablations and feature changes beyond the training depth.</figcaption>
+</figure>
+</div>
+<figure class="animation passes-animation">
+<video width="588" height="276" muted playsinline controls preload="none" src="static/images/paired_passes_207_20.mp4" poster="static/images/research/passes-poster.webp" aria-label="Golden retriever predictions after each of four passes, Looped SiT above Looped ConvNeXt">
+</video>
 <div class="playback" hidden>
 <button type="button" class="toggle">Play</button>
-<input type="range" aria-label="Animation position" min="0" max="1000" value="0">
+<input type="range" aria-label="Pass comparison animation position" min="0" max="1000" value="0">
 <button type="button" class="restart">Replay</button>
+<button type="button" data-seek-noise="0.6" data-seek-time="1.9">Pause near t = 0.6</button>
 </div>
-<figcaption>Time advances as the animation plays. Within each frame, the four columns show predictions at the same noise level. Only the fourth prediction drives the next sampling step. <a href="static/images/paired_passes_207_20.gif">Open original GIF &#8599;</a></figcaption>
+<figcaption>At each noise level, all four predictions use the same noisy input. Only the fourth prediction drives the next sampling step. <a href="static/images/paired_passes_207_20.gif">Open original GIF</a>
+</figcaption>
 </figure>
-<h3>Can we stop a pass early?</h3>
-<p>In our Looped ConvNeXt Atto (LC-A) classifier, running stage three five times instead of six saves 10.7% of inference FLOPs for a loss of just 0.04 points. Generation is more sensitive. The third pass can give the fourth everything it needs while still producing a poor prediction on its own.</p>
-<p>We ask the denoiser to predict the velocity at an earlier pass during training. At 450K iterations, stopping after three passes raises guided FID-10K from 6.97 to 49.68 with standard training. With this extra loss, it moves from <strong>6.98 to just 7.22</strong>.</p>
-<figure><a href="static/images/early-exit.png"><img src="static/images/early-exit.png" loading="lazy" alt="Guided and unguided FID at different inference costs and eagle and panda samples with and without an early exit loss"></a>
-<figcaption>Compare the eagle after three passes. An extra training loss makes the subject recognizable earlier. The sample rows compare the 800K baseline with the 850K fine-tuned model. <a href="static/images/early-exit.png">View full size ↗</a></figcaption></figure>
-<h3>What makes a filter worth repeating?</h3>
-<p>Each pass changes the information available to the next. In a classifier, that can bring distant parts of an object into view. In a denoiser, whether we can use that information early depends on what we ask each pass to predict.</p>
+<p>The retriever is recognizable after one pass, while later passes refine the muzzle and front legs. Recognizable intermediate predictions alone do not establish that an earlier exit can replace the final pass.</p>
+<h3>Exit supervision for generation</h3>
+<p>Using the third-pass prediction at every sampling step increases <strong>guided FID-10K from 6.97 to 49.68</strong> for the 450K baseline.</p>
+<p>The baseline denoiser receives velocity supervision only after its fourth pass. We add the same objective at a randomly sampled earlier pass, giving an additional <strong>exit loss</strong>.</p>
+<figure class="early-exit-figure">
+<div class="plots">
+<a data-enlarge href="static/images/research/early-exit-guided.webp" data-title="Guided FID-10K with standard training and the exit loss">
+<img src="static/images/research/early-exit-guided-readable.svg" alt="Guided FID-10K with standard training and the exit loss" loading="lazy" decoding="async" width="674" height="852">
+</a>
+<a data-enlarge href="static/images/research/early-exit-unguided.webp" data-title="Unguided FID-10K with standard training and the exit loss">
+<img src="static/images/research/early-exit-unguided-readable.svg" alt="Unguided FID-10K with standard training and the exit loss" loading="lazy" decoding="async" width="666" height="852">
+</a>
+</div>
+<a data-enlarge href="static/images/research/early-exit-samples.webp" data-title="Eagle and panda samples at different pass counts and GFLOPs with and without the exit loss">
+<img src="static/images/research/early-exit-samples.webp" alt="Eagle and panda samples at different pass counts and GFLOPs with and without the exit loss" loading="lazy" decoding="async" width="820" height="927">
+</a>
+<figcaption>Exit supervision improves the panda’s ears and eye patches after two passes. Samples compare the 800K baseline with the 850K fine-tuned model. FID uses 10,000 samples and a 50-step ODE sampler, with guidance w = 1.875 at 450K and w = 1.75 for the later runs.</figcaption>
+</figure>
+<p>For a controlled comparison, we start from the same 400K checkpoint and train for another 50K iterations with or without the extra loss. With the extra loss, stopping after three passes now raises guided FID-10K from 6.98 to just 7.22.</p>
+<details>
+<summary>Receptive fields during generation</summary>
+<figure class="plot-wide">
+<a data-enlarge href="static/images/research/generation-fields.webp" data-title="Generation receptive fields across passes, noise levels and exit-loss training">
+<img src="static/images/research/generation-fields.webp" alt="Generation receptive fields across passes, noise levels and exit-loss training" loading="lazy" decoding="async" width="2030" height="738">
+</a>
+</figure>
+<p class="caption">A50 is the fraction of the latent grid that accounts for half the gradient magnitude. In the last panel, we divide each exit’s A50 by its four-pass value.</p>
+<p>At a fixed noise level, the effective receptive field grows with each pass through both hourglass models. As denoising progresses, predictions become more local in all four models. Exit supervision increases the two-pass field from 37% to 84% of its four-pass area.</p>
+</details>
+</div>
+</details>
 </section>
-<section id="citation" class="section wrap">
-<div class="row"><h2>BibTeX</h2><button id="copy" aria-live="polite">Copy citation</button></div>
-<pre><code>@misc{yangLoopedConvNeXt,
-  title = {ConvNets Beat Transformers in Parameter-Matched Looped Vision Models},
+
+<section id="finetuning" class="section wrap" aria-labelledby="finetuning-title">
+<h2 id="finetuning-title">Fine-tuning with shared weights</h2>
+<p>We introduce loops during fine-tuning of public FCMAE-pretrained ConvNeXt V2 encoders, sharing weights across repeated stages.</p>
+<div class="table-scroll" role="region" aria-label="Fine-tuning with shared weights" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">Published top-1</th>
+<th scope="col">Repeat all stages</th>
+<th scope="col">Repeat stages 3 and 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Atto</th>
+<td>76.70%</td>
+<td>
+<strong>77.34%</strong>
+</td>
+<td>—</td>
+</tr>
+<tr>
+<th scope="row">Nano</th>
+<td>81.90%</td>
+<td>81.89%</td>
+<td>
+<strong>82.12%</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">Tiny</th>
+<td>83.00%</td>
+<td>
+<strong>83.31%</strong>
+</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="caption">We run each selected stage twice. A dash indicates a setting we did not evaluate.</p>
+<p>For Nano, repeating stages 3 and 4 improves accuracy over the pretrained baseline and uses 14.3% fewer FLOPs than repeating all four stages.</p>
+</section>
+
+
+
+<section id="acknowledgments" class="section wrap" aria-labelledby="acknowledgments-title">
+<h2 id="acknowledgments-title">Acknowledgments</h2>
+<p>We thank the 3P Vision Group for many helpful discussions, David Forsyth for his feedback on the manuscript, and Krishna Murthy for his feedback on the figures. We thank Alan Yuille for discussions that shaped our receptive-field analysis. Thomas Serre’s keynote at CVPR 2026 encouraged us to revisit convolutions from a fresh perspective.</p>
+</section>
+
+<section id="citation" class="section wrap" aria-labelledby="citation-title">
+<div class="row">
+<h2 id="citation-title">Citation</h2>
+<button type="button" id="copy" aria-live="polite">Copy BibTeX</button>
+</div>
+<pre>
+<code>@misc{yangLoopedConvNeXt,
+  title  = {ConvNets Beat Transformers in Parameter-Matched Looped Vision Models},
   author = {Yang, Chaohao and Moon, Jin Hong and Bhattad, Anand},
-  url = {https://looped-convnext.github.io/}
-}</code></pre>
+  year   = {2026},
+  eprint = {2612.37755},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.37755}
+}</code>
+</pre>
 </section>
 </main>
-<footer>Design inspired by <a href="https://nerfies.github.io/">Nerfies</a> and the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>.</footer>
-<dialog aria-labelledby="subject">
-<div class="row"><h3 id="subject"></h3><button id="close" aria-label="Close comparison">×</button></div>
-<div class="compare"><figure><div class="crop"></div><figcaption>Looped SiT</figcaption></figure><figure><div class="crop"></div><figcaption>Looped ConvNeXt</figcaption></figure></div>
-<div class="row"><button id="prev">← Previous</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
-</dialog>
 </body>
 </html>
